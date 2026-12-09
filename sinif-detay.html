@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="D&D sınıflarının hikâyelerini, temel özelliklerini ve yeteneklerini keşfedin.">
+    <title>Sınıf Rehberi | D&amp;D Tanıtım Kulübü</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&amp;family=Lora:wght@400;500;600;700&amp;family=Playfair+Display:wght@500;600;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header">
+        <nav class="navbar" aria-label="Ana menü">
+            <a class="brand" href="index.html" aria-label="D&D Kulübü ana sayfa">
+                <img class="brand-logo" src="İMG/ikontasarımı.webp" alt="">
+                <span>D&amp;D Kulübü</span>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Ana Sayfa</a></li>
+                <li><a class="active" href="index.html#siniflar" aria-current="page">Sınıflar</a></li>
+                <li><a href="hakkimizda.html">Hakkımızda</a></li>
+                <li><a href="hakkimizda.html#kurallar">Kurallarımız</a></li>
+                <li><a href="etkinlikler.html">Etkinlikler</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="section" aria-labelledby="sinif-baslik">
+            <div class="section-heading">
+                <p class="eyebrow">Karakter Rehberi</p>
+                <h1 id="sinif-baslik">Savaşçı - Savaş Alanının Ustası</h1>
+                <div class="heading-line" aria-hidden="true"></div>
+            </div>
+
+            <div class="info-grid">
+                <article class="info-card">
+                    <h3 id="sinif-rol">Öncü ve Silah Ustası</h3>
+                    <p id="sinif-hikaye">
+                        Savaşçılar silah ve zırh kullanımındaki ustalıklarıyla her tür çatışmaya
+                        uyum sağlar. Disiplinleri ve kararlılıkları sayesinde ön saflarda
+                        müttefiklerine güven verir.
+                    </p>
+                </article>
+
+                <article class="info-card">
+                    <h3>Temel Özellikler</h3>
+                    <p><strong>Can Zarı:</strong> <span id="can-zari">d10</span></p>
+                    <p><strong>Birincil Yetenek:</strong> <span id="birincil-yetenek">Güç veya Çeviklik</span></p>
+                </article>
+
+                <article class="info-card">
+                    <h3>Zırh ve Silah Uzmanlıkları</h3>
+                    <p><strong>Zırh:</strong> <span id="zirh-uzmanligi">Tüm zırhlar ve kalkanlar</span></p>
+                    <p><strong>Silah:</strong> <span id="silah-uzmanligi">Basit ve savaş silahları</span></p>
+                </article>
+            </div>
+        </section>
+
+        <section class="section" aria-labelledby="yetenekler-baslik">
+            <div class="section-heading">
+                <p class="eyebrow">Sınıfın Cephaneliği</p>
+                <h2 id="yetenekler-baslik">Öne Çıkan Yetenekler</h2>
+                <div class="heading-line" aria-hidden="true"></div>
+            </div>
+
+            <div class="info-grid">
+                <article class="info-card">
+                    <h3 id="yetenek-1-adi">İkinci Rüzgâr</h3>
+                    <p id="yetenek-1-aciklama">Kısa bir soluklanmayla savaşta yeniden dayanma gücü kazan.</p>
+                </article>
+                <article class="info-card">
+                    <h3 id="yetenek-2-adi">Eylem Dalgası</h3>
+                    <p id="yetenek-2-aciklama">Kritik bir anda bir eylem daha gerçekleştirerek üstünlük kur.</p>
+                </article>
+                <article class="info-card">
+                    <h3 id="yetenek-3-adi">Ek Saldırı</h3>
+                    <p id="yetenek-3-aciklama">Saldırı eylemini tek bir vuruşla sınırlama; ustalığını ardışık darbelerle göster.</p>
+                </article>
+            </div>
+
+            <div class="hero-actions">
+                <a class="button button-primary" href="index.html#siniflar">Ana Sayfaya Dön</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 D&amp;D Tanıtım Kulübü</p>
+    </footer>
+
+    <script>
+        const sinifBilgileri = {
+            savasci: {
+                ad: "Savaşçı",
+                unvan: "Savaş Alanının Ustası",
+                rol: "Öncü ve Silah Ustası",
+                hikaye: "Savaşçılar silah ve zırh kullanımındaki ustalıklarıyla her tür çatışmaya uyum sağlar. Disiplinleri ve kararlılıkları sayesinde ön saflarda müttefiklerine güven verir.",
+                canZari: "d10",
+                birincilYetenek: "Güç veya Çeviklik",
+                zirh: "Tüm zırhlar ve kalkanlar",
+                silah: "Basit ve savaş silahları",
+                yetenekler: [
+                    ["İkinci Rüzgâr", "Kısa bir soluklanmayla savaşta yeniden dayanma gücü kazan."],
+                    ["Eylem Dalgası", "Kritik bir anda bir eylem daha gerçekleştirerek üstünlük kur."],
+                    ["Ek Saldırı", "Saldırı eylemini tek bir vuruşla sınırlama; ustalığını ardışık darbelerle göster."]
+                ]
+            },
+            buyucu: {
+                ad: "Büyücü",
+                unvan: "Gizemli Sanatların Ustası",
+                rol: "Büyü Araştırmacısı",
+                hikaye: "Büyücüler, yıllar süren araştırma ve çalışmayla büyünün sırlarını çözer. Kadim kitaplardan öğrendikleri formüllerle savaşın gidişatını değiştirebilirler.",
+                canZari: "d6",
+                birincilYetenek: "Zeka",
+                zirh: "Zırh uzmanlığı yok",
+                silah: "Hançerler, dartlar, sapanlar, çeyrek asalar ve hafif arbaletler",
+                yetenekler: [
+                    ["Büyü Eli", "Uzakta duran nesneleri hareket ettirmek için havada süzülen bir el yarat."],
+                    ["Büyülü Füze", "Hedeflerini şaşmayan büyü enerjisi oklarıyla vur."],
+                    ["Kalkan", "Seni hedef alan saldırıya karşı anlık bir büyü bariyeri oluştur."]
+                ]
+            },
+            hirsiz: {
+                ad: "Hırsız",
+                unvan: "Gölgelerin Ustası",
+                rol: "Çevik Uzman",
+                hikaye: "Hırsızlar çeviklik, dikkat ve beceriyle tehlikeli durumların içinden sıyrılır. Doğru anı kollayıp beklenmedik bir saldırıyla düşmanlarının dengesini bozarlar.",
+                canZari: "d8",
+                birincilYetenek: "Çeviklik",
+                zirh: "Hafif zırhlar",
+                silah: "Basit silahlar, el arbaletleri, uzun kılıçlar, ince kılıçlar ve kısa kılıçlar",
+                yetenekler: [
+                    ["Sinsi Saldırı", "Bir açıklık yakaladığında isabetli vuruşunla ekstra hasar ver."],
+                    ["Kurnaz Eylem", "Çevikliğinle bonus eylem olarak atıl, saklan veya geri çekil."],
+                    ["Uzmanlık", "Seçtiğin beceri ve araçlarda olağanüstü ustalık kazan."]
+                ]
+            },
+            rahip: {
+                ad: "Rahip",
+                unvan: "İlahi Gücün Rehberi",
+                rol: "İlahi Destek",
+                hikaye: "Rahipler tanrılarının gücünü inanç ve adanmışlıkla dünyaya taşır. Yoldaşlarını iyileştirir, korur ve gerektiğinde kutsal enerjiyi düşmanlarına karşı kullanırlar.",
+                canZari: "d8",
+                birincilYetenek: "Bilgelik",
+                zirh: "Hafif ve orta zırhlar, kalkanlar",
+                silah: "Basit silahlar",
+                yetenekler: [
+                    ["İlahi Alan", "İnancının kaynağını ve sana bahşedilen özel güçleri belirle."],
+                    ["Kanal Tanrısallığı", "Kutsal enerjini yoğunlaştırıp ilahi bir etki yarat."],
+                    ["Yönlendirici Işın", "Işık huzmesiyle bir hedefi vur ve müttefiklerinin saldırılarına fırsat yarat."]
+                ]
+            },
+            ozan: {
+                ad: "Ozan",
+                unvan: "Söz ve Ezginin Büyücüsü",
+                rol: "İlham Veren Anlatıcı",
+                hikaye: "Ozanlar müziği, sözleri ve büyüyü bir araya getirerek çevrelerindekilere ilham verir. Hikâyeleri ve ezgileriyle hem yoldaşlarını güçlendirir hem de sahnenin akışını değiştirirler.",
+                canZari: "d8",
+                birincilYetenek: "Karizma",
+                zirh: "Hafif zırhlar",
+                silah: "Basit silahlar, el arbaletleri, uzun kılıçlar, ince kılıçlar ve kısa kılıçlar",
+                yetenekler: [
+                    ["Ozan İlhamı", "Bir müttefikine ilham vererek önemli bir zar atışını güçlendir."],
+                    ["Şifa Sözü", "Uzak mesafeden duyulabilir bir sözle yaralı bir yoldaşını iyileştir."],
+                    ["Uyumsuz Fısıltılar", "Hedefinin zihnine korku salan tedirgin edici sözler fısılda."]
+                ]
+            },
+            korucu: {
+                ad: "Korucu",
+                unvan: "Vahşi Doğanın İz Sürücüsü",
+                rol: "İzci ve Avcı",
+                hikaye: "Korucular, doğanın tehlikeli sınırlarında iz sürüp avlarını sabırla takip eder. Dövüş becerilerini vahşi doğa bilgisiyle birleştirerek gruplarına yol gösterirler.",
+                canZari: "d10",
+                birincilYetenek: "Çeviklik ve Bilgelik",
+                zirh: "Hafif ve orta zırhlar, kalkanlar",
+                silah: "Basit ve savaş silahları",
+                yetenekler: [
+                    ["Avcının İşareti", "İşaretlediğin hedefi takip et ve ona karşı saldırılarını güçlendir."],
+                    ["Doğal Kaşif", "Seçtiğin arazilerde yön bulma ve hayatta kalma konusunda ustalaş."],
+                    ["İki Silahlı Dövüş", "Uygun koşullarda iki silahınla da etkili biçimde saldır."]
+                ]
+            },
+            barbar: {
+                ad: "Barbar",
+                unvan: "Dizginlenemeyen Öfke",
+                rol: "Dayanıklı Savaşçı",
+                hikaye: "Barbarlar savaşın ortasında içlerindeki ilkel öfkeyi serbest bırakır. Bu kudret onlara ağır darbeler karşısında dayanma ve güçlü saldırılar yapma gücü verir.",
+                canZari: "d12",
+                birincilYetenek: "Güç",
+                zirh: "Hafif ve orta zırhlar, kalkanlar",
+                silah: "Basit ve savaş silahları",
+                yetenekler: [
+                    ["Öfke", "Savaş hiddetine kapılarak yakın dövüş darbelerini güçlendir ve hasara diren."],
+                    ["Gözü Kara Saldırı", "Daha isabetli ve yıkıcı saldırılar için savunmandan ödün ver."],
+                    ["Tehlike Sezgisi", "Gözle görülür tehlikelere karşı içgüdülerinle daha çabuk tepki ver."]
+                ]
+            },
+            paladin: {
+                ad: "Paladin",
+                unvan: "Kutsal Yeminin Şampiyonu",
+                rol: "Kutsal Koruyucu",
+                hikaye: "Paladinler adalet ve koruma uğruna ettikleri kutsal yemine bağlı yaşar. Savaş yeteneklerini ilahi güçle birleştirerek masumları savunur ve kötülüğe karşı dururlar.",
+                canZari: "d10",
+                birincilYetenek: "Güç ve Karizma",
+                zirh: "Tüm zırhlar ve kalkanlar",
+                silah: "Basit ve savaş silahları",
+                yetenekler: [
+                    ["İlahi Duyu", "Çevrendeki göksel, şeytani ve ölümsüz varlıkların izini sez."],
+                    ["Ellerin Şifası", "Dokunuşunla yaraları iyileştirmek için kutsal bir enerji havuzu kullan."],
+                    ["İlahi Darbe", "Bir yakın dövüş isabetine büyü yuvalarından gelen kutsal hasarı ekle."]
+                ]
+            }
+        };
+
+        const sinifParametresi = new URLSearchParams(window.location.search).get("sinif");
+        const sinifVarMi = Object.prototype.hasOwnProperty.call(sinifBilgileri, sinifParametresi);
+        const sinif = sinifVarMi ? sinifBilgileri[sinifParametresi] : sinifBilgileri.savasci;
+
+        document.getElementById("sinif-baslik").textContent = `${sinif.ad} - ${sinif.unvan}`;
+        document.getElementById("sinif-rol").textContent = sinif.rol;
+        document.getElementById("sinif-hikaye").textContent = sinif.hikaye;
+        document.getElementById("can-zari").textContent = sinif.canZari;
+        document.getElementById("birincil-yetenek").textContent = sinif.birincilYetenek;
+        document.getElementById("zirh-uzmanligi").textContent = sinif.zirh;
+        document.getElementById("silah-uzmanligi").textContent = sinif.silah;
+
+        sinif.yetenekler.forEach(([ad, aciklama], index) => {
+            document.getElementById(`yetenek-${index + 1}-adi`).textContent = ad;
+            document.getElementById(`yetenek-${index + 1}-aciklama`).textContent = aciklama;
+        });
+    </script>
+</body>
+</html>

@@ -99,8 +99,8 @@
                 <div class="heading-line" aria-hidden="true"></div>
             </div>
 
-            <div class="class-grid">
-                <article class="class-card fighter">
+            <div class="class-grid" id="sinif-kartlari">
+                <a class="class-card fighter" href="sinif-detay.html?sinif=savasci">
                     <div class="class-number" aria-hidden="true">I</div>
                     <div class="class-symbol" aria-hidden="true">X</div>
                     <div class="class-content">
@@ -108,9 +108,9 @@
                         <h3>Savaşçı</h3>
                         <p>Zırhını kuşan, kılıcını çek ve cephenin en önünde dur.</p>
                     </div>
-                </article>
+                </a>
 
-                <article class="class-card wizard">
+                <a class="class-card wizard" href="sinif-detay.html?sinif=buyucu">
                     <div class="class-number" aria-hidden="true">II</div>
                     <div class="class-symbol" aria-hidden="true">✦</div>
                     <div class="class-content">
@@ -118,9 +118,9 @@
                         <h3>Büyücü</h3>
                         <p>Gizemli büyülerle dünyayı yeniden şekillendir.</p>
                     </div>
-                </article>
+                </a>
 
-                <article class="class-card rogue">
+                <a class="class-card rogue" href="sinif-detay.html?sinif=hirsiz">
                     <div class="class-number" aria-hidden="true">III</div>
                     <div class="class-symbol" aria-hidden="true">◆</div>
                     <div class="class-content">
@@ -128,9 +128,9 @@
                         <h3>Hırsız</h3>
                         <p>Gölgelere karış, sessizce hareket et ve tam anını seç.</p>
                     </div>
-                </article>
+                </a>
 
-                <article class="class-card cleric">
+                <a class="class-card cleric" href="sinif-detay.html?sinif=rahip">
                     <div class="class-number" aria-hidden="true">IV</div>
                     <div class="class-symbol" aria-hidden="true">†</div>
                     <div class="class-content">
@@ -138,8 +138,70 @@
                         <h3>Rahip</h3>
                         <p>İnancının gücüyle müttefiklerini koru ve şifa ver.</p>
                     </div>
-                </article>
+                </a>
+
+                <a class="class-card cleric gizli-sinif" href="sinif-detay.html?sinif=ozan" style="display: none;">
+                    <div class="class-number" aria-hidden="true">V</div>
+                    <div class="class-symbol" aria-hidden="true">♫</div>
+                    <div class="class-content">
+                        <p class="class-role">İlham</p>
+                        <h3>Ozan</h3>
+                        <p>Müziğin ve hikâyelerin gücüyle yoldaşlarına ilham ver.</p>
+                    </div>
+                </a>
+
+                <a class="class-card rogue gizli-sinif" href="sinif-detay.html?sinif=korucu" style="display: none;">
+                    <div class="class-number" aria-hidden="true">VI</div>
+                    <div class="class-symbol" aria-hidden="true">➶</div>
+                    <div class="class-content">
+                        <p class="class-role">İzci</p>
+                        <h3>Korucu</h3>
+                        <p>Vahşi doğada iz sür ve hedefini uzaktan alt et.</p>
+                    </div>
+                </a>
+
+                <a class="class-card fighter gizli-sinif" href="sinif-detay.html?sinif=barbar" style="display: none;">
+                    <div class="class-number" aria-hidden="true">VII</div>
+                    <div class="class-symbol" aria-hidden="true">⚔</div>
+                    <div class="class-content">
+                        <p class="class-role">Öfke</p>
+                        <h3>Barbar</h3>
+                        <p>Öfkeni kuşan ve savaş alanında önüne çıkanları aş.</p>
+                    </div>
+                </a>
+
+                <a class="class-card wizard gizli-sinif" href="sinif-detay.html?sinif=paladin" style="display: none;">
+                    <div class="class-number" aria-hidden="true">VIII</div>
+                    <div class="class-symbol" aria-hidden="true">✧</div>
+                    <div class="class-content">
+                        <p class="class-role">Yemin</p>
+                        <h3>Paladin</h3>
+                        <p>Kutsal yemininle adaleti savun ve müttefiklerini koru.</p>
+                    </div>
+                </a>
             </div>
+
+            <div class="hero-actions" style="justify-content: center; margin-top: 24px;">
+                <button class="button button-primary" id="siniflari-goster" type="button" aria-expanded="false" aria-controls="sinif-kartlari">
+                    Daha Fazla
+                </button>
+            </div>
+
+            <script>
+                const siniflariGoster = document.getElementById("siniflari-goster");
+                const gizliSiniflar = document.querySelectorAll(".gizli-sinif");
+
+                siniflariGoster.addEventListener("click", () => {
+                    const acik = siniflariGoster.getAttribute("aria-expanded") !== "true";
+
+                    gizliSiniflar.forEach((sinif) => {
+                        sinif.style.display = acik ? "" : "none";
+                    });
+
+                    siniflariGoster.setAttribute("aria-expanded", String(acik));
+                    siniflariGoster.textContent = acik ? "Daha Az Göster" : "Daha Fazla";
+                });
+            </script>
         </section>
     </main>
 
