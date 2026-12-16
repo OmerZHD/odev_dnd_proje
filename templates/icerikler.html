@@ -8,27 +8,11 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&amp;family=Lora:wght@400;500;600;700&amp;family=Playfair+Display:wght@500;600;700&amp;display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
 </head>
 <body>
-    <!-- Diğer sayfalarla ortak üst menü -->
-    <header class="site-header">
-        <nav class="navbar" aria-label="Ana menü">
-            <a class="brand" href="index.html" aria-label="D&D Kulübü ana sayfa">
-                <img class="brand-logo" src="İMG/ikontasarımı.webp" alt="">
-                <span>D&amp;D Kulübü</span>
-            </a>
-
-            <ul class="nav-links">
-                <li><a href="index.html">Ana Sayfa</a></li>
-                <li><a href="index.html#siniflar">Sınıflar</a></li>
-                <li><a href="hakkimizda.html">Hakkımızda</a></li>
-                <li><a href="hakkimizda.html#kurallar">Kurallarımız</a></li>
-                <li><a class="active" href="etkinlikler.html" aria-current="page">Etkinlikler</a></li>
-            </ul>
-        </nav>
-    </header>
+    {% include '_nav.html' %}
 
     <main>
         <!-- Yaklaşan oyun ve atölyeler -->
@@ -57,7 +41,7 @@
 
             <div class="events-grid">
                 <article class="event-card">
-                    <img class="event-card-image" src="İMG/tanismagecesi.webp" alt="Maceracıların bir handa harita etrafında tanışması" loading="lazy">
+                    <img class="event-card-image" src="{{ url_for('static', filename='img/tanismagecesi.webp') }}" alt="Maceracıların bir handa harita etrafında tanışması" loading="lazy">
                     <div class="event-card-content">
                         <div class="event-card-heading">
                             <span class="event-category">Tanışma</span>
@@ -76,7 +60,7 @@
                 </article>
 
                 <article class="event-card">
-                    <img class="event-card-image" src="İMG/kayipmaden.webp" alt="Bir mağarada ejderhayla karşılaşan maceracılar" loading="lazy">
+                    <img class="event-card-image" src="{{ url_for('static', filename='img/kayipmaden.webp') }}" alt="Bir mağarada ejderhayla karşılaşan maceracılar" loading="lazy">
                     <div class="event-card-content">
                         <div class="event-card-heading">
                             <span class="event-category">Tek gecelik oyun</span>
@@ -95,7 +79,7 @@
                 </article>
 
                 <article class="event-card">
-                    <img class="event-card-image" src="İMG/zarboyama.webp" alt="Zarlar ve karakter kâğıtlarıyla hazırlanmış bir oyun masası" loading="lazy">
+                    <img class="event-card-image" src="{{ url_for('static', filename='img/zarboyama.webp') }}" alt="Zarlar ve karakter kâğıtlarıyla hazırlanmış bir oyun masası" loading="lazy">
                     <div class="event-card-content">
                         <div class="event-card-heading">
                             <span class="event-category">Atölye</span>
@@ -114,7 +98,7 @@
                 </article>
 
                 <article class="event-card">
-                    <img class="event-card-image" src="İMG/kahramaniniyarat.webp" alt="Masa başında karakterinin büyülerini yazan bir büyücü" loading="lazy">
+                    <img class="event-card-image" src="{{ url_for('static', filename='img/kahramaniniyarat.webp') }}" alt="Masa başında karakterinin büyülerini yazan bir büyücü" loading="lazy">
                     <div class="event-card-content">
                         <div class="event-card-heading">
                             <span class="event-category">Karakter atölyesi</span>
@@ -133,7 +117,7 @@
                 </article>
 
                 <article class="event-card">
-                    <img class="event-card-image" src="İMG/fenertepesi.webp" alt="Harita ve zarlarla hazırlanmış fantastik bir görev planı" loading="lazy">
+                    <img class="event-card-image" src="{{ url_for('static', filename='img/fenertepesi.webp') }}" alt="Harita ve zarlarla hazırlanmış fantastik bir görev planı" loading="lazy">
                     <div class="event-card-content">
                         <div class="event-card-heading">
                             <span class="event-category">Yeni başlayanlar</span>
@@ -152,7 +136,7 @@
                 </article>
 
                 <article class="event-card">
-                    <img class="event-card-image" src="İMG/kismacerasi.webp" alt="Bir handa macera planlayan oyuncular" loading="lazy">
+                    <img class="event-card-image" src="{{ url_for('static', filename='img/kismacerasi.webp') }}" alt="Bir handa macera planlayan oyuncular" loading="lazy">
                     <div class="event-card-content">
                         <div class="event-card-heading">
                             <span class="event-category">Topluluk oyunu</span>
@@ -172,52 +156,6 @@
             </div>
         </section>
 
-        <!-- Etkinliklere katılım formu -->
-        <section class="section signup-section" aria-labelledby="signup-title">
-            <div class="signup-panel">
-                <div class="signup-copy">
-                    <p class="eyebrow">Masa seni bekliyor</p>
-                    <h2 id="signup-title">Maceraya Katıl</h2>
-                    <p>
-                        Kısa formu doldur; sana uygun oyun masasında yerini ayıralım.
-                        İlk kez oynuyorsan hiç sorun değil, birlikte öğreniriz.
-                    </p>
-                </div>
-
-                <form class="registration-form" id="registration-form">
-                    <div class="form-field form-field-full">
-                        <label for="full-name">Ad Soyad</label>
-                        <input id="full-name" name="fullName" type="text" autocomplete="name" maxlength="100" required>
-                    </div>
-
-                    <div class="form-field">
-                        <label for="experience">Deneyim Seviyesi</label>
-                        <select id="experience" name="experience" required>
-                            <option value="" selected disabled>Seçiniz</option>
-                            <option value="beginner">Yeni Başlayan</option>
-                            <option value="experienced">Tecrübeli</option>
-                        </select>
-                    </div>
-
-                    <div class="form-field">
-                        <label for="class-choice">Oynamak İstediğin Sınıf</label>
-                        <select id="class-choice" name="classChoice" required>
-                            <option value="" selected disabled>Seçiniz</option>
-                            <option value="fighter">Savaşçı</option>
-                            <option value="wizard">Büyücü</option>
-                            <option value="rogue">Hırsız</option>
-                            <option value="cleric">Rahip</option>
-                            <option value="undecided">Henüz karar vermedim</option>
-                        </select>
-                    </div>
-
-                    <button class="button button-primary form-submit" type="submit">Maceraya Kaydol</button>
-                    <p class="registration-message form-field-full" id="registration-message" role="status" aria-live="polite" hidden>
-                        Maceraya kaydınız alındı!
-                    </p>
-                </form>
-            </div>
-        </section>
     </main>
 
     <!-- Diğer sayfalarla ortak alt bilgi -->

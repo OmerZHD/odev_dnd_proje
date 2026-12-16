@@ -8,26 +8,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&amp;family=Lora:wght@400;500;600;700&amp;family=Playfair+Display:wght@500;600;700&amp;display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-    <!-- Sayfa üstündeki ortak ana menü -->
-    <header class="site-header">
-        <nav class="navbar" aria-label="Ana menü">
-            <a class="brand" href="index.html" aria-label="D&D Kulübü ana sayfa">
-                <img class="brand-logo" src="İMG/ikontasarımı.webp" alt="">
-                <span>D&D Kulübü</span>
-            </a>
-
-            <ul class="nav-links">
-                <li><a class="active" href="index.html" aria-current="page">Ana Sayfa</a></li>
-                <li><a href="index.html#siniflar">Sınıflar</a></li>
-                <li><a href="hakkimizda.html">Hakkımızda</a></li>
-                <li><a href="hakkimizda.html#kurallar">Kurallarımız</a></li>
-                <li><a href="etkinlikler.html">Etkinlikler</a></li>
-            </ul>
-        </nav>
-    </header>
+    {% include '_nav.html' %}
 
     <main>
         <!-- Hero: Kulübün ana daveti ve içeriğe yönlendirme -->
@@ -41,7 +25,7 @@
                 </p>
                 <div class="hero-actions">
                     <a class="button button-primary" href="#siniflar">Sınıfları Keşfet</a>
-                    <a class="button button-secondary" href="hakkimizda.html">Kulübü Tanı</a>
+                    <a class="button button-secondary" href="{{ url_for('hakkinda') }}">Kulübü Tanı</a>
                 </div>
             </div>
 
@@ -100,7 +84,7 @@
             </div>
 
             <div class="class-grid" id="sinif-kartlari">
-                <a class="class-card fighter" href="sinif-detay.html?sinif=savasci">
+                <a class="class-card fighter" href="{{ url_for('sinif_detay', sinif='savasci') }}">
                     <div class="class-number" aria-hidden="true">I</div>
                     <div class="class-symbol" aria-hidden="true">X</div>
                     <div class="class-content">
@@ -110,7 +94,7 @@
                     </div>
                 </a>
 
-                <a class="class-card wizard" href="sinif-detay.html?sinif=buyucu">
+                <a class="class-card wizard" href="{{ url_for('sinif_detay', sinif='buyucu') }}">
                     <div class="class-number" aria-hidden="true">II</div>
                     <div class="class-symbol" aria-hidden="true">✦</div>
                     <div class="class-content">
@@ -120,7 +104,7 @@
                     </div>
                 </a>
 
-                <a class="class-card rogue" href="sinif-detay.html?sinif=hirsiz">
+                <a class="class-card rogue" href="{{ url_for('sinif_detay', sinif='hirsiz') }}">
                     <div class="class-number" aria-hidden="true">III</div>
                     <div class="class-symbol" aria-hidden="true">◆</div>
                     <div class="class-content">
@@ -130,7 +114,7 @@
                     </div>
                 </a>
 
-                <a class="class-card cleric" href="sinif-detay.html?sinif=rahip">
+                <a class="class-card cleric" href="{{ url_for('sinif_detay', sinif='rahip') }}">
                     <div class="class-number" aria-hidden="true">IV</div>
                     <div class="class-symbol" aria-hidden="true">†</div>
                     <div class="class-content">
@@ -140,7 +124,7 @@
                     </div>
                 </a>
 
-                <a class="class-card cleric gizli-sinif" href="sinif-detay.html?sinif=ozan" style="display: none;">
+                <a class="class-card cleric gizli-sinif" href="{{ url_for('sinif_detay', sinif='ozan') }}" style="display: none;">
                     <div class="class-number" aria-hidden="true">V</div>
                     <div class="class-symbol" aria-hidden="true">♫</div>
                     <div class="class-content">
@@ -150,7 +134,7 @@
                     </div>
                 </a>
 
-                <a class="class-card rogue gizli-sinif" href="sinif-detay.html?sinif=korucu" style="display: none;">
+                <a class="class-card rogue gizli-sinif" href="{{ url_for('sinif_detay', sinif='korucu') }}" style="display: none;">
                     <div class="class-number" aria-hidden="true">VI</div>
                     <div class="class-symbol" aria-hidden="true">➶</div>
                     <div class="class-content">
@@ -160,7 +144,7 @@
                     </div>
                 </a>
 
-                <a class="class-card fighter gizli-sinif" href="sinif-detay.html?sinif=barbar" style="display: none;">
+                <a class="class-card fighter gizli-sinif" href="{{ url_for('sinif_detay', sinif='barbar') }}" style="display: none;">
                     <div class="class-number" aria-hidden="true">VII</div>
                     <div class="class-symbol" aria-hidden="true">⚔</div>
                     <div class="class-content">
@@ -170,7 +154,7 @@
                     </div>
                 </a>
 
-                <a class="class-card wizard gizli-sinif" href="sinif-detay.html?sinif=paladin" style="display: none;">
+                <a class="class-card wizard gizli-sinif" href="{{ url_for('sinif_detay', sinif='paladin') }}" style="display: none;">
                     <div class="class-number" aria-hidden="true">VIII</div>
                     <div class="class-symbol" aria-hidden="true">✧</div>
                     <div class="class-content">

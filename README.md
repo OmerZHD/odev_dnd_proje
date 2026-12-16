@@ -1,18 +1,39 @@
 # D&D Tanıtım Kulübü
 
-Bu proje, Dungeons & Dragons tanıtım kulübünün HTML ve CSS ile hazırlanmış statik web sitesidir.
+Dungeons & Dragons tanıtım kulübü için Flask, SQLite, HTML ve CSS kullanan web uygulaması.
 
-## Web Sitesini Çalıştırma
+## Proje Yapısı
 
-1. Terminalde proje klasörüne girin:
+```text
+app.py
+schema.sql
+seed.py
+data/
+templates/
+static/
+screenshots/
+```
+
+HTML şablonları `templates/`, CSS, JavaScript ve görseller `static/` altındadır. Katılım formu kayıtları SQLite veritabanında tutulur.
+
+## Kurulum ve Çalıştırma
+
+PowerShell'de proje klasörüne gidin ve sanal ortam oluşturup etkinleştirin:
 
 ```powershell
 cd C:\Users\user\Desktop\odev_dnd_proje\odev_dnd_proje
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
 ```
 
-2. Yerel web sunucusunu başlatın:
+Bağımlılıkları yükleyin, veritabanı şemasını hazırlayın ve uygulamayı başlatın:
 
 ```powershell
-py -m http.server 8080 --bind 127.0.0.1
+py -m pip install -r requirements.txt
+py seed.py
+py app.py
 ```
-Sunucuyu durdurmak için terminalde `Ctrl+C` tuşlarına basın.
+
+Uygulamayı `http://127.0.0.1:8080` adresinde açın. Sunucuyu durdurmak için terminalde `Ctrl+C` tuşlarına basın.
+
+İçerik kayıtları ve katılım formu verileri `data/site.db` dosyasında saklanır. `seed.py`, `icerik` tablosu boşsa D&D temalı örnek içerikleri ekler. Üretim ortamında `FLASK_SECRET_KEY` ortam değişkenine gizli ve rastgele bir değer verin; yerel geliştirme anahtarı her uygulama başlangıcında yenilenir.

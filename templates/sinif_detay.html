@@ -8,25 +8,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&amp;family=Lora:wght@400;500;600;700&amp;family=Playfair+Display:wght@500;600;700&amp;display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-    <header class="site-header">
-        <nav class="navbar" aria-label="Ana menü">
-            <a class="brand" href="index.html" aria-label="D&D Kulübü ana sayfa">
-                <img class="brand-logo" src="İMG/ikontasarımı.webp" alt="">
-                <span>D&amp;D Kulübü</span>
-            </a>
-
-            <ul class="nav-links">
-                <li><a href="index.html">Ana Sayfa</a></li>
-                <li><a class="active" href="index.html#siniflar" aria-current="page">Sınıflar</a></li>
-                <li><a href="hakkimizda.html">Hakkımızda</a></li>
-                <li><a href="hakkimizda.html#kurallar">Kurallarımız</a></li>
-                <li><a href="etkinlikler.html">Etkinlikler</a></li>
-            </ul>
-        </nav>
-    </header>
+    {% include '_nav.html' %}
 
     <main>
         <section class="section" aria-labelledby="sinif-baslik">
@@ -83,7 +68,7 @@
             </div>
 
             <div class="hero-actions">
-                <a class="button button-primary" href="index.html#siniflar">Ana Sayfaya Dön</a>
+                <a class="button button-primary" href="{{ url_for('index') }}#siniflar">Ana Sayfaya Dön</a>
             </div>
         </section>
     </main>

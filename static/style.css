@@ -134,7 +134,7 @@ a:focus-visible {
     align-items: center;
     overflow: hidden;
     border-bottom: 1px solid var(--border);
-    background: var(--background-deep) url("İMG/anasayfa-arkaplan.webp") center 45% / cover no-repeat;
+    background: var(--background-deep) url("img/anasayfa-arkaplan.webp") center 45% / cover no-repeat;
 }
 
 .hero::before {
@@ -893,6 +893,7 @@ a:focus-visible {
         var(--surface);
 }
 
+.signup-copy h1,
 .signup-copy h2 {
     margin: 0 0 16px;
     font-family: var(--font-cinzel);

@@ -36,16 +36,6 @@ if (eventSearchInput) {
     });
 }
 
-const registrationForm = document.getElementById("registration-form");
-const registrationMessage = document.getElementById("registration-message");
-
-if (registrationForm) {
-    registrationForm.addEventListener("submit", (event) => {
-        event.preventDefault();
-        registrationMessage.hidden = false;
-    });
-}
-
 const aboutCarousel = document.querySelector("[data-carousel]");
 
 if (aboutCarousel) {

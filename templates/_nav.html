@@ -1,0 +1,24 @@
+{% set current_endpoint = request.endpoint %}
+<header class="site-header">
+    <nav class="navbar" aria-label="Ana menü">
+        <a class="brand" href="{{ url_for('index') }}" aria-label="D&D Kulübü ana sayfa">
+            <img class="brand-logo" src="{{ url_for('static', filename='img/ikontasarımı.webp') }}" alt="">
+            <span>D&amp;D Kulübü</span>
+        </a>
+
+        <ul class="nav-links">
+            <li>
+                <a href="{{ url_for('index') }}" {% if current_endpoint == 'index' %}class="active" aria-current="page"{% endif %}>Ana Sayfa</a>
+            </li>
+            <li>
+                <a href="{{ url_for('icerikler') }}" {% if current_endpoint == 'icerikler' %}class="active" aria-current="page"{% endif %}>İçerikler</a>
+            </li>
+            <li>
+                <a href="{{ url_for('ekle') }}" {% if current_endpoint == 'ekle' %}class="active" aria-current="page"{% endif %}>Ekle</a>
+            </li>
+            <li>
+                <a href="{{ url_for('hakkinda') }}" {% if current_endpoint == 'hakkinda' %}class="active" aria-current="page"{% endif %}>Hakkında</a>
+            </li>
+        </ul>
+    </nav>
+</header>
