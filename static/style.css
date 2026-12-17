@@ -120,9 +120,13 @@ a {
     transform: scaleX(1);
 }
 
-a:focus-visible {
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
     outline: 3px solid var(--gold-light);
-    outline-offset: 4px;
+    outline-offset: 3px;
 }
 
 /* Hero bölümü */
@@ -178,13 +182,31 @@ a:focus-visible {
     font-family: var(--font-cinzel);
 }
 
+.hero-audience {
+    margin: 18px 0 0;
+    color: var(--text);
+    font-weight: 600;
+    line-height: 1.6;
+}
+
 .hero-text {
     max-width: 570px;
-    margin: 24px 0 32px;
+    margin: 18px 0 16px;
     color: var(--muted);
     font-family: var(--font-lora);
     font-size: 1.05rem;
     line-height: 1.75;
+}
+
+.hero-content-count {
+    margin: 0 0 24px;
+    color: var(--muted);
+    font-size: 0.92rem;
+}
+
+.hero-content-count strong {
+    color: var(--gold-light);
+    font-family: var(--font-cinzel);
 }
 
 .hero-actions {
@@ -603,7 +625,7 @@ a:focus-visible {
 
 .about-slide-dot:focus-visible,
 .about-slide-arrow:focus-visible {
-    outline: 2px solid var(--gold-light);
+    outline: 3px solid var(--gold-light);
     outline-offset: 3px;
 }
 
@@ -727,8 +749,8 @@ a:focus-visible {
 }
 
 .event-search-field input:focus-visible {
-    outline: 2px solid var(--gold-light);
-    outline-offset: 2px;
+    outline: 3px solid var(--gold-light);
+    outline-offset: 3px;
 }
 
 .event-search-field input::placeholder {
@@ -958,8 +980,8 @@ a:focus-visible {
 .form-field input:focus-visible,
 .form-field select:focus-visible,
 .form-field textarea:focus-visible {
-    outline: 2px solid var(--gold-light);
-    outline-offset: 2px;
+    outline: 3px solid var(--gold-light);
+    outline-offset: 3px;
 }
 
 .form-submit {

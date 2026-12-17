@@ -36,7 +36,7 @@ py app.py
 
 Uygulamayı `http://127.0.0.1:8080` adresinde açın. Sunucuyu durdurmak için terminalde `Ctrl+C` tuşlarına basın.
 
-İçerik kayıtları ve katılım formu verileri `data/site.db` dosyasında saklanır. `seed.py`, `icerik` tablosu boşsa D&D temalı örnek içerikleri ekler. Üretim ortamında `FLASK_SECRET_KEY` ortam değişkenine gizli ve rastgele bir değer verin; yerel geliştirme anahtarı her uygulama başlangıcında yenilenir.
+İçerik kayıtları ve etkinlik katılım formu verileri `data/site.db` dosyasında saklanır. Etkinlik formu seçilen etkinliği, adı, deneyim seviyesini ve ana sayfadaki sekiz sınıftan birini kaydeder. Uygulama başlatılırken eski veritabanları yeni etkinlik ve sınıf seçimlerini destekleyecek şekilde otomatik güncellenir. `seed.py`, `icerik` tablosu boşsa D&D temalı örnek içerikleri ekler. Üretim ortamında `FLASK_SECRET_KEY` ortam değişkenine gizli ve rastgele bir değer verin; yerel geliştirme anahtarı her uygulama başlangıcında yenilenir.
 
 ## İçerik API'si
 

@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="D&D kulübünün içeriklerini keşfet.">
-    <title>İçerikler | D&amp;D Tanıtım Kulübü</title>
+    <meta name="description" content="D&D kulübünün yaklaşan oyunlarına ve atölyelerine göz at, macerana katıl.">
+    <title>Etkinlikler | D&amp;D Tanıtım Kulübü</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&amp;family=Lora:wght@400;500;600;700&amp;family=Playfair+Display:wght@500;600;700&amp;display=swap" rel="stylesheet">
@@ -17,32 +17,53 @@
     <main>
         <section class="section events-section" aria-labelledby="events-title">
             <div class="section-heading">
-                <p class="eyebrow">Macerayı keşfet</p>
-                <h1 id="events-title">İçerikler</h1>
+                <p class="eyebrow">Takvimini hazırla</p>
+                <h1 id="events-title">Yaklaşan Maceralar</h1>
                 <div class="heading-line" aria-hidden="true"></div>
                 <p class="events-intro">
-                    D&amp;D dünyasındaki karakterleri ve maceraları keşfet.
+                    İlk zarını mı atacaksın, yoksa yeni bir göreve mi çıkacaksın?
+                    Sana uygun masayı seç ve aramıza katıl.
                 </p>
             </div>
 
-            <div class="event-search" role="search" aria-label="İçeriklerde ara">
+            <div class="event-search" role="search" aria-label="Etkinliklerde ara">
                 <div class="event-search-field">
-                    <label for="content-search-input">İçerik başlığına göre ara</label>
-                    <input id="content-search-input" type="search" placeholder="Örn. Savaşçı" autocomplete="off">
+                    <label for="event-search-input">Etkinlik başlığına göre ara</label>
+                    <input id="event-search-input" type="search" placeholder="Örn. tanışma gecesi" autocomplete="off">
                 </div>
-                <button class="button button-secondary event-search-clear" id="clear-content-search" type="button">Temizle</button>
-                <p class="event-results-count" id="content-results-count" aria-live="polite" aria-atomic="true">0 içerik gösteriliyor</p>
-                <p class="event-no-results" id="content-no-results" role="status" hidden>
-                    Eşleşen içerik bulunamadı. Farklı bir başlık deneyin.
+                <button class="button button-secondary event-search-clear" id="clear-event-search" type="button">Temizle</button>
+                <p class="event-results-count" id="event-results-count" aria-live="polite" aria-atomic="true">{{ events|length }} etkinlik gösteriliyor</p>
+                <p class="event-no-results" id="event-no-results" role="status" hidden>
+                    Bu başlıkla eşleşen etkinlik bulunamadı. Farklı bir başlık deneyin.
                 </p>
             </div>
 
-            <div class="events-grid" id="content-cards" aria-live="polite"></div>
+            <div class="events-grid" id="events-grid">
+                {% for event in events %}
+                    <article class="event-card">
+                        <img class="event-card-image" src="{{ url_for('static', filename='img/' ~ event.image) }}" alt="{{ event.image_alt }}" loading="lazy">
+                        <div class="event-card-content">
+                            <div class="event-card-heading">
+                                <span class="event-category">{{ event.category }}</span>
+                                <time class="event-date" datetime="{{ event.date }}">
+                                    <span class="event-day">{{ event.day }}</span>
+                                    <span class="event-month">{{ event.month }}</span>
+                                </time>
+                            </div>
+                            <h2>{{ event.title }}</h2>
+                            <p>{{ event.description }}</p>
+                            <div class="event-details">
+                                <span><strong>Saat</strong> {{ event.time }}</span>
+                                <span><strong>Kontenjan</strong> {{ event.capacity }} kişi</span>
+                            </div>
+                            <a class="button button-primary event-register-button" href="{{ url_for('ekle', etkinlik=event.slug) }}">Etkinliğe Katıl</a>
+                        </div>
+                    </article>
+                {% endfor %}
+            </div>
         </section>
-
     </main>
 
-    <!-- Diğer sayfalarla ortak alt bilgi -->
     <footer class="site-footer">
         <p>&copy; 2026 D&amp;D Tanıtım Kulübü</p>
     </footer>

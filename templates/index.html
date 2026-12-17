@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Dungeons & Dragons maceralarına, sınıflarına ve topluluğumuza modern bir giriş yapın.">
+    <meta name="description" content="D&D dünyasını keşfetmek isteyen yeni oyuncular için tanıtım ve içerikler.">
     <title>D&D Tanıtım Kulübü</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,14 +17,20 @@
         <!-- Hero: Kulübün ana daveti ve içeriğe yönlendirme -->
         <section class="hero" aria-labelledby="hero-title">
             <div class="hero-content">
-                <p class="eyebrow">Efsaneler burada yazılır</p>
+                <p class="eyebrow">D&amp;D Tanıtım Kulübü</p>
                 <h1 id="hero-title">Kaderini <span>Seç.</span> Macerana Başla.</h1>
+                <p class="hero-audience">
+                    D&amp;D'ye yeni başlayanlar ve yeni maceralar keşfetmek isteyen oyuncular için.
+                </p>
                 <p class="hero-text">
-                    Birlikte hikâyeler yazmak, sınırları zorlamak ve unutulmaz maceralara
-                    atılmak için masaya otur.
+                    Oyunun temellerini öğren, sınıfları tanı ve masaya katılmadan önce
+                    aradığın bilgileri kolayca bul.
+                </p>
+                <p class="hero-content-count">
+                    Toplam içerik: <strong>{{ toplam_icerik }}</strong>
                 </p>
                 <div class="hero-actions">
-                    <a class="button button-primary" href="#siniflar">Sınıfları Keşfet</a>
+                    <a class="button button-primary" href="{{ url_for('icerikler') }}">İçerikleri Keşfet</a>
                     <a class="button button-secondary" href="{{ url_for('hakkinda') }}">Kulübü Tanı</a>
                 </div>
             </div>
