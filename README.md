@@ -22,8 +22,8 @@ PowerShell'de proje klasörüne gidin ve sanal ortam oluşturup etkinleştirin:
 
 ```powershell
 cd C:\Users\user\Desktop\odev_dnd_proje\odev_dnd_proje
-py -m venv .venv
 .\.venv\Scripts\Activate.ps1
+python app.py
 ```
 
 Bağımlılıkları yükleyin, veritabanı şemasını hazırlayın ve uygulamayı başlatın:
