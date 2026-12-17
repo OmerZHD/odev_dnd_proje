@@ -3,7 +3,7 @@ import secrets
 import sqlite3
 from pathlib import Path
 
-from flask import Flask, flash, g, redirect, render_template, request, url_for
+from flask import Flask, flash, g, jsonify, redirect, render_template, request, url_for
 
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -41,12 +41,55 @@ app.teardown_appcontext(close_db)
 
 @app.get("/")
 def index():
-    return render_template("index.html")
+    total_content = get_db().execute("SELECT COUNT(*) FROM icerik").fetchone()[0]
+    return render_template("index.html", toplam_icerik=total_content)
 
 
 @app.get("/icerikler")
 def icerikler():
     return render_template("icerikler.html")
+
+
+@app.get("/api/icerikler")
+def api_icerikleri_listele():
+    rows = get_db().execute(
+        "SELECT * FROM icerik ORDER BY id"
+    ).fetchall()
+    return jsonify([dict(row) for row in rows])
+
+
+@app.post("/api/icerikler")
+def api_icerik_ekle():
+    content = request.get_json(silent=True)
+    if not isinstance(content, dict):
+        return jsonify(error="Geçerli bir JSON gövdesi gönderilmelidir."), 400
+
+    title = content.get("baslik")
+    if not isinstance(title, str) or not title.strip():
+        return jsonify(error="Başlık alanı boş olamaz."), 400
+
+    description = content.get("aciklama", "")
+    information = content.get("bilgi")
+    if description is None:
+        description = ""
+    if not isinstance(description, str) or (
+        information is not None and not isinstance(information, str)
+    ):
+        return jsonify(error="Açıklama ve bilgi metin olmalıdır."), 400
+
+    database = get_db()
+    cursor = database.execute(
+        "INSERT INTO icerik (baslik, aciklama, bilgi) VALUES (?, ?, ?)",
+        (title.strip(), description, information),
+    )
+    database.commit()
+
+    return jsonify(
+        id=cursor.lastrowid,
+        baslik=title.strip(),
+        aciklama=description,
+        bilgi=information,
+    ), 201
 
 
 @app.route("/ekle", methods=["GET", "POST"])

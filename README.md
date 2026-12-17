@@ -37,3 +37,18 @@ py app.py
 Uygulamayı `http://127.0.0.1:8080` adresinde açın. Sunucuyu durdurmak için terminalde `Ctrl+C` tuşlarına basın.
 
 İçerik kayıtları ve katılım formu verileri `data/site.db` dosyasında saklanır. `seed.py`, `icerik` tablosu boşsa D&D temalı örnek içerikleri ekler. Üretim ortamında `FLASK_SECRET_KEY` ortam değişkenine gizli ve rastgele bir değer verin; yerel geliştirme anahtarı her uygulama başlangıcında yenilenir.
+
+## İçerik API'si
+
+- `GET /api/icerikler`: `icerik` tablosundaki kayıtları `id` sırasıyla JSON listesi olarak döndürür.
+- `POST /api/icerikler`: `baslik`, `aciklama` ve `bilgi` alanlarını içeren JSON gövdesiyle içerik ekler. Boş başlık için `400`, başarılı kayıt için `201` döner.
+
+Örnek gövde:
+
+```json
+{
+  "baslik": "Yeni içerik",
+  "aciklama": "Kısa açıklama",
+  "bilgi": "Ek bilgi"
+}
+```
