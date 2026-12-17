@@ -929,8 +929,14 @@ a:focus-visible {
     font-weight: 600;
 }
 
+.field-hint {
+    color: var(--muted);
+    font-weight: 400;
+}
+
 .form-field input,
-.form-field select {
+.form-field select,
+.form-field textarea {
     width: 100%;
     min-height: 48px;
     padding: 11px 13px;
@@ -941,12 +947,17 @@ a:focus-visible {
     font: inherit;
 }
 
+.form-field textarea {
+    resize: vertical;
+}
+
 .form-field select:invalid {
     color: var(--muted);
 }
 
 .form-field input:focus-visible,
-.form-field select:focus-visible {
+.form-field select:focus-visible,
+.form-field textarea:focus-visible {
     outline: 2px solid var(--gold-light);
     outline-offset: 2px;
 }

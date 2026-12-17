@@ -3,65 +3,47 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="D&D macerana katılmak için kayıt formunu doldur.">
-    <title>Ekle | D&amp;D Tanıtım Kulübü</title>
+    <meta name="description" content="D&D dünyası için yeni bir içerik ekle.">
+    <title>İçerik Ekle | D&amp;D Tanıtım Kulübü</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&amp;family=Lora:wght@400;500;600;700&amp;family=Playfair+Display:wght@500;600;700&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
 </head>
 <body>
     {% include '_nav.html' %}
 
     <main>
-        <section class="section signup-section" aria-labelledby="signup-title">
+        <section class="section signup-section" aria-labelledby="content-form-title">
             <div class="signup-panel">
                 <div class="signup-copy">
-                    <p class="eyebrow">Masa seni bekliyor</p>
-                    <h1 id="signup-title">Maceraya Katıl</h1>
+                    <p class="eyebrow">Maceraya katkıda bulun</p>
+                    <h1 id="content-form-title">Yeni İçerik Ekle</h1>
                     <p>
-                        Kısa formu doldur; sana uygun oyun masasında yerini ayıralım.
-                        İlk kez oynuyorsan hiç sorun değil, birlikte öğreniriz.
+                        D&amp;D dünyasına yeni bir karakter, sınıf ya da macera ekle.
+                        Başlığı doldurman yeterli.
                     </p>
                 </div>
 
-                <form class="registration-form" method="post" action="{{ url_for('ekle') }}">
+                <form id="content-form" class="registration-form" action="{{ url_for('api_icerik_ekle') }}" method="post" novalidate>
                     <div class="form-field form-field-full">
-                        <label for="full-name">Ad Soyad</label>
-                        <input id="full-name" name="fullName" type="text" autocomplete="name" maxlength="100" required value="{{ form_data.get('fullName', '') }}">
+                        <label for="content-title">Başlık <span aria-hidden="true">*</span></label>
+                        <input id="content-title" name="baslik" type="text" required aria-required="true" autocomplete="off" aria-describedby="content-form-message">
                     </div>
 
-                    <div class="form-field">
-                        <label for="experience">Deneyim Seviyesi</label>
-                        <select id="experience" name="experience" required>
-                            <option value="" disabled {% if not form_data.get('experience') %}selected{% endif %}>Seçiniz</option>
-                            <option value="beginner" {% if form_data.get('experience') == 'beginner' %}selected{% endif %}>Yeni Başlayan</option>
-                            <option value="experienced" {% if form_data.get('experience') == 'experienced' %}selected{% endif %}>Tecrübeli</option>
-                        </select>
+                    <div class="form-field form-field-full">
+                        <label for="content-description">Açıklama</label>
+                        <textarea id="content-description" name="aciklama" rows="4" aria-describedby="content-form-message"></textarea>
                     </div>
 
-                    <div class="form-field">
-                        <label for="class-choice">Oynamak İstediğin Sınıf</label>
-                        <select id="class-choice" name="classChoice" required>
-                            <option value="" disabled {% if not form_data.get('classChoice') %}selected{% endif %}>Seçiniz</option>
-                            <option value="fighter" {% if form_data.get('classChoice') == 'fighter' %}selected{% endif %}>Savaşçı</option>
-                            <option value="wizard" {% if form_data.get('classChoice') == 'wizard' %}selected{% endif %}>Büyücü</option>
-                            <option value="rogue" {% if form_data.get('classChoice') == 'rogue' %}selected{% endif %}>Hırsız</option>
-                            <option value="cleric" {% if form_data.get('classChoice') == 'cleric' %}selected{% endif %}>Rahip</option>
-                            <option value="undecided" {% if form_data.get('classChoice') == 'undecided' %}selected{% endif %}>Henüz karar vermedim</option>
-                        </select>
+                    <div class="form-field form-field-full">
+                        <label for="content-information">Konuya Özgü Bilgi <span class="field-hint">(ör. Sınıf Rolü / Zar Türü)</span></label>
+                        <textarea id="content-information" name="bilgi" rows="3" aria-describedby="content-form-message"></textarea>
                     </div>
 
-                    <button class="button button-primary form-submit" type="submit">Maceraya Kaydol</button>
-                    {% with messages = get_flashed_messages(with_categories=true) %}
-                        {% if messages %}
-                            {% for category, message in messages %}
-                                <p class="registration-message form-field-full" role="{{ 'alert' if category == 'error' else 'status' }}" aria-live="{{ 'assertive' if category == 'error' else 'polite' }}">
-                                    {{ message }}
-                                </p>
-                            {% endfor %}
-                        {% endif %}
-                    {% endwith %}
+                    <button class="button button-primary form-submit" type="submit">İçeriği Kaydet</button>
+                    <p id="content-form-message" class="registration-message form-field-full" role="status" aria-live="polite" hidden></p>
                 </form>
             </div>
         </section>
